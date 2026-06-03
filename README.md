@@ -1,0 +1,11 @@
+*¿Por qué no es viable utilizar una arquitectura síncrona HTTP REST para interconectar  sensores industriales que reportan datos cada ? Justifique su respuesta basándose en hilos de ejecución de servidor y sobrecarga de paquetes.
+
+No es viable porque el modelo HTTP REST síncrono asigna un hilo exclusivo del servidor a cada petición (Thread-per-Request), lo que agota rápidamente el límite físico de hilos disponibles ante las ráfagas simultáneas de miles de sensores, colapsando el sistema y provocando una pérdida masiva de datos. Además, HTTP genera una enorme sobrecarga de paquetes (overhead) al exigir cabeceras de texto plano de hasta 1 KB para enviar lecturas de apenas 20 bytes; esto, sumado a la necesidad de abrir y cerrar conexiones constantemente mediante el saludo TCP (3-way handshake), desperdicia mucho ancho de banda y eleva la latencia a niveles inaceptables para entornos industriales.
+
+*Explique en qué escenarios de desarrollo de software es imperativo utilizar el nivel QoS 2 en lugar de QoS 0.
+
+El nivel QoS 2 (Exactly Once) es imperativo en escenarios donde la duplicación de un mensaje o su pérdida total causaría fallos críticos en el negocio, inconsistencia de datos o pérdidas económicas. A diferencia de QoS 0 (donde el mensaje se envía una vez y puede perderse), QoS 2 garantiza mediante un saludo 4-way handshake que el mensaje llegue exactamente una vez.
+
+*El uso ineficiente de protocolos de red aumenta el procesamiento en centros de datos, incrementando la huella de carbono. ¿Cómo contribuye el diseño de protocolos eficientes como MQTT a la sostenibilidad tecnológica de las regiones rurales del Perú?
+
+MQTT impulsa la sostenibilidad en las zonas rurales del Perú al reducir el procesamiento de datos con sus cabeceras ultra ligeras (de solo 2 bytes), lo que disminuye drásticamente el consumo eléctrico y la huella de carbono en los servidores locales. Además, al optimizar el ancho de banda en redes inestables (como 3G o satelitales) y exigir menos energía para transmitir, prolonga la vida útil de las baterías de los sensores alimentados por paneles solares (como en la agricultura de precisión), evitando así los desechos electrónicos en comunidades aisladas.
