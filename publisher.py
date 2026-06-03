@@ -16,7 +16,7 @@ def main():
     cliente = conectar_mqtt()
     cliente.loop_start()
     
-    #esta es la lista de cámaras para simular de forma intercalada
+    #Lista de cámaras para simular de forma intercalada
     camaras = ["camara_01", "camara_02"]
     
     try:

@@ -3,7 +3,7 @@ import time
 import paho.mqtt.client as mqtt
 from pydantic import BaseModel, Field, ValidationError
 
-# definimos el esquema con sus limites de validación para las lecturas de temperatura
+# Definimos el esquema con sus limites de validación para las lecturas de temperatura
 class LecturaSensor(BaseModel):
     sensor_id: int
     timestamp: float
@@ -35,15 +35,15 @@ def on_connect(client, userdata, flags, rc, properties):
 def on_message(client, userdata, msg):
     raw_payload = msg.payload.decode()
     
-    # aqui se extrae el id de la cámara directamente desde el tópico recibido
+    # Aqui se extrae el id de la cámara directamente desde el tópico recibido
     partes_topico = msg.topic.split('/')
     id_camara = partes_topico[3] if len(partes_topico) >= 4 else "Desconocida"
 
     try:
         datos_json = json.loads(raw_payload)
-        #aqui validamos con pydantic
+        #Aqui validamos con pydantic
         lectura = LecturaSensor(**datos_json)
-        # si pasa la validación verificamos el umbral de temperatura de la empresa
+        # Si pasa la validación verificamos el umbral de temperatura de la empresa
         if lectura.valor > UMBRAL_PELIGRO:
             print(f"\n[PELIGRO] Pérdida de cadena de frío en {id_camara.upper()}! Temperatura actual: {lectura.valor}°C")
         else:
